@@ -234,7 +234,149 @@ nav {
   font-size: 13px;
   padding: 20px 0;
 }
+  
+.genre-list {
+  display: flex;
+  gap: 9px;
+  overflow-x: auto;
+  padding-bottom: 12px;
+  margin-bottom: 15px;
+}
+
+.genre {
+  background: #171717;
+  border: 1px solid #333;
+  color: #aaa;
+  padding: 9px 15px;
+  border-radius: 20px;
+  white-space: nowrap;
+}
+
+.genre.active {
+  background: white;
+  color: black;
+}
+
+.explore-grid {
+  display: grid;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  gap: 15px;
+}
+
+.explore-movie {
+  background: #151515;
+  border: 1px solid #292929;
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.explore-poster {
+  height: 175px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px;
+  text-align: center;
+  font-size: 19px;
+  font-weight: 900;
+  letter-spacing: 2px;
+}
+
+.poster-one {
+  background: linear-gradient(145deg,#a45b30,#171717 75%);
+}
+
+.poster-two {
+  background: linear-gradient(145deg,#756044,#111);
+}
+
+.poster-three {
+  background: linear-gradient(145deg,#a8a8a8,#333);
+  color: #111;
+}
+
+.poster-four {
+  background: linear-gradient(145deg,#713b3b,#111);
+}
+
+.poster-five {
+  background: linear-gradient(145deg,#34536a,#080808);
+}
+
+.poster-six {
+  background: linear-gradient(145deg,#9b7848,#171717);
+}
+
+.explore-info {
+  padding: 12px;
+}
+
+.explore-info h4 {
+  font-size: 13px;
+  margin-bottom: 7px;
+}
+
+.explore-info p {
+  color: #888;
+  font-size: 11px;
+  margin-bottom: 8px;
+}
+
+.explore-info span {
+  color: #ddd;
+  font-size: 12px;
+}
+
+.explore-info button {
+  display: block;
+  width: 100%;
+  margin-top: 12px;
+  padding: 9px;
+  background: #fff;
+  color: #000;
+  border: none;
+  border-radius: 6px;
+  font-weight: bold;
+}
+
+.movie-modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,.85);
+  z-index: 30;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.movie-modal-content {
+  background: #191919;
+  border: 1px solid #444;
+  border-radius: 15px;
+  padding: 25px;
+  width: 100%;
+  max-width: 400px;
+}
+
+.movie-modal-content p {
+  color: #aaa;
+  margin-top: 14px;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.close-modal {
+  display: block;
+  margin-left: auto;
+  background: none;
+  color: white;
+  border: none;
+  font-size: 20px;
+  margin-bottom: 15px;
+}
 </style>
+  
 </head>
 
 <body>
@@ -246,24 +388,120 @@ nav {
 
 <main>
 
-<section class="page active" id="home">
-  <h2>Welcome to MovieVerse</h2>
-  <p class="subtitle">Your world of movies starts here.</p>
 
-  <div class="hero">
-    <small>DISCOVER YOUR NEXT WATCH</small>
-    <h3>Movies. Stories. Community.</h3>
-    <p>Explore films, discover new favourites and connect with people who love movies.</p>
-    <button class="action" onclick="navigate('explore')">Explore movies →</button>
+<section class="page" id="explore">
+
+  <h2>Discover Movies</h2>
+  <p class="subtitle">Find your next favourite film.</p>
+
+  <input
+    class="search"
+    id="search"
+    placeholder="Search movie titles..."
+    oninput="filterMovies()"
+  >
+
+  <div class="genre-list">
+    <button class="genre active" onclick="filterGenre('All',this)">All</button>
+    <button class="genre" onclick="filterGenre('Action',this)">Action</button>
+    <button class="genre" onclick="filterGenre('Drama',this)">Drama</button>
+    <button class="genre" onclick="filterGenre('Comedy',this)">Comedy</button>
+    <button class="genre" onclick="filterGenre('Thriller',this)">Thriller</button>
+    <button class="genre" onclick="filterGenre('Sci-Fi',this)">Sci-Fi</button>
   </div>
 
-  <h3 class="section-title">Popular categories</h3>
-  <div class="movie-grid">
-    <div class="movie"><div class="poster">▶</div><div class="movie-info"><h4>Action</h4><p>Explore action films</p></div></div>
-    <div class="movie"><div class="poster">✦</div><div class="movie-info"><h4>Drama</h4><p>Explore drama films</p></div></div>
-    <div class="movie"><div class="poster">♡</div><div class="movie-info"><h4>Romance</h4><p>Explore romance films</p></div></div>
-    <div class="movie"><div class="poster">✧</div><div class="movie-info"><h4>Thriller</h4><p>Explore thrillers</p></div></div>
+  <h3 class="section-title">Popular Movies</h3>
+
+  <div class="explore-grid" id="movieList">
+
+    <div class="explore-movie" data-genre="Action">
+      <div class="explore-poster poster-one">
+        <span>FURY</span>
+      </div>
+      <div class="explore-info">
+        <h4>Mad Max: Fury Road</h4>
+        <p>2015 · Action</p>
+        <span>★ 8.1</span>
+        <button onclick="showMovie('Mad Max: Fury Road','2015','Action','A high-energy post-apocalyptic action film.')">Details</button>
+      </div>
+    </div>
+
+    <div class="explore-movie" data-genre="Drama">
+      <div class="explore-poster poster-two">
+        <span>THE<br>GODFATHER</span>
+      </div>
+      <div class="explore-info">
+        <h4>The Godfather</h4>
+        <p>1972 · Drama</p>
+        <span>★ 9.2</span>
+        <button onclick="showMovie('The Godfather','1972','Drama','A classic crime and family drama.')">Details</button>
+      </div>
+    </div>
+
+    <div class="explore-movie" data-genre="Comedy">
+      <div class="explore-poster poster-three">
+        <span>HOME<br>ALONE</span>
+      </div>
+      <div class="explore-info">
+        <h4>Home Alone</h4>
+        <p>1990 · Comedy</p>
+        <span>★ 7.7</span>
+        <button onclick="showMovie('Home Alone','1990','Comedy','A young boy defends his home during Christmas.')">Details</button>
+      </div>
+    </div>
+
+    <div class="explore-movie" data-genre="Thriller">
+      <div class="explore-poster poster-four">
+        <span>JOKER</span>
+      </div>
+      <div class="explore-info">
+        <h4>Joker</h4>
+        <p>2019 · Thriller</p>
+        <span>★ 8.3</span>
+        <button onclick="showMovie('Joker','2019','Thriller','A psychological character study set in Gotham.')">Details</button>
+      </div>
+    </div>
+
+    <div class="explore-movie" data-genre="Sci-Fi">
+      <div class="explore-poster poster-five">
+        <span>INTERSTELLAR</span>
+      </div>
+      <div class="explore-info">
+        <h4>Interstellar</h4>
+        <p>2014 · Sci-Fi</p>
+        <span>★ 8.7</span>
+        <button onclick="showMovie('Interstellar','2014','Sci-Fi','An exploration of space, time and humanity.')">Details</button>
+      </div>
+    </div>
+
+    <div class="explore-movie" data-genre="Action">
+      <div class="explore-poster poster-six">
+        <span>GLADIATOR</span>
+      </div>
+      <div class="explore-info">
+        <h4>Gladiator</h4>
+        <p>2000 · Action</p>
+        <span>★ 8.5</span>
+        <button onclick="showMovie('Gladiator','2000','Action','A Roman general seeks justice and revenge.')">Details</button>
+      </div>
+    </div>
+
   </div>
+
+  <p id="noMovies" class="empty" style="display:none">
+    No movies found. Try another search.
+  </p>
+
+  <div id="movieDetails" class="movie-modal" style="display:none">
+    <div class="movie-modal-content">
+      <button class="close-modal" onclick="closeMovie()">✕</button>
+      <h2 id="detailTitle"></h2>
+      <p id="detailYear"></p>
+      <p id="detailGenre"></p>
+      <p id="detailDescription"></p>
+    </div>
+  </div>
+
 </section>
 
 <section class="page" id="explore">
@@ -335,38 +573,52 @@ nav {
 </nav>
 
 <script>
-function navigate(page, button) {
-  document.querySelectorAll('.page').forEach(section => {
-    section.classList.remove('active');
-  });
 
-  document.getElementById(page).classList.add('active');
-
-  document.querySelectorAll('.nav-btn').forEach(btn => {
-    btn.classList.remove('active');
-  });
-
-  const activeButton = button ||
-    document.querySelector(
-      '.nav-btn[onclick*="' + page + '"]'
-    );
-
-  if (activeButton) {
-    activeButton.classList.add('active');
-  }
-
-  window.scrollTo(0, 0);
-}
+let selectedGenre = "All";
 
 function filterMovies() {
-  const query = document.getElementById('search').value.toLowerCase();
+  const query = document.getElementById("search").value.toLowerCase();
 
-  document.querySelectorAll('#movieList .movie').forEach(movie => {
-    movie.style.display = movie.innerText.toLowerCase().includes(query)
-      ? ''
-      : 'none';
+  let visible = 0;
+
+  document.querySelectorAll(".explore-movie").forEach(movie => {
+    const matchesName = movie.innerText.toLowerCase().includes(query);
+    const matchesGenre = selectedGenre === "All" ||
+      movie.dataset.genre === selectedGenre;
+
+    movie.style.display = matchesName && matchesGenre ? "" : "none";
+
+    if (matchesName && matchesGenre) visible++;
   });
+
+  document.getElementById("noMovies").style.display =
+    visible === 0 ? "block" : "none";
 }
+
+function filterGenre(genre, button) {
+  selectedGenre = genre;
+
+  document.querySelectorAll(".genre").forEach(btn => {
+    btn.classList.remove("active");
+  });
+
+  button.classList.add("active");
+  filterMovies();
+}
+
+function showMovie(title, year, genre, description) {
+  document.getElementById("detailTitle").textContent = title;
+  document.getElementById("detailYear").textContent = year;
+  document.getElementById("detailGenre").textContent = genre;
+  document.getElementById("detailDescription").textContent = description;
+
+  document.getElementById("movieDetails").style.display = "flex";
+}
+
+function closeMovie() {
+  document.getElementById("movieDetails").style.display = "none";
+}
+
 </script>
 
 </body>
