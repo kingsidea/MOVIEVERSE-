@@ -4,203 +4,235 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#090909">
-<title>MOVIEVERSE | Discover. Watch. Connect.</title>
+<title>MovieVerse</title>
 
 <style>
-*{box-sizing:border-box;margin:0;padding:0}
-:root{
---bg:#090909;
---surface:#151515;
---surface2:#202020;
---white:#fff;
---muted:#999;
---line:#292929;
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
 }
-body{
-background:var(--bg);
-color:var(--white);
-font-family:Arial,Helvetica,sans-serif;
-padding-bottom:85px;
+
+body {
+  background: #080808;
+  color: #fff;
+  font-family: Arial, sans-serif;
+  padding-bottom: 85px;
 }
-a{color:inherit;text-decoration:none}
-header{
-height:70px;
-padding:0 5%;
-display:flex;
-align-items:center;
-justify-content:space-between;
-border-bottom:1px solid var(--line);
-position:sticky;
-top:0;
-background:#090909;
-z-index:10;
+
+header {
+  padding: 22px 18px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid #222;
 }
-.logo{
-font-size:21px;
-font-weight:900;
-letter-spacing:2px;
+
+.logo {
+  font-size: 23px;
+  font-weight: 800;
+  letter-spacing: -1px;
 }
-.header-links{display:flex;gap:22px;color:#bbb;font-size:13px}
-.hero{
-padding:42px 5% 35px;
+
+.logo span {
+  color: #888;
 }
-.hero-box{
-background:linear-gradient(135deg,#242424,#101010);
-border:1px solid #303030;
-border-radius:15px;
-padding:30px 23px;
+
+.header-icon {
+  color: white;
+  font-size: 21px;
 }
-.eyebrow{
-color:#aaa;
-font-size:10px;
-letter-spacing:3px;
-margin-bottom:15px;
+
+main {
+  padding: 22px 18px;
 }
-.hero h1{
-font-size:clamp(32px,8vw,48px);
-line-height:1.1;
-letter-spacing:-1.5px;
-max-width:500px;
+
+.page {
+  display: none;
 }
-.hero p{
-color:#aaa;
-font-size:13px;
-line-height:1.7;
-margin:14px 0 22px;
-max-width:390px;
+
+.page.active {
+  display: block;
 }
-.primary-btn{
-background:white;
-color:#080808;
-border:0;
-padding:13px 19px;
-border-radius:5px;
-font-weight:bold;
-font-size:12px;
-cursor:pointer;
+
+h2 {
+  font-size: 23px;
+  margin-bottom: 8px;
 }
-section{padding:22px 5%}
-.section-head{
-display:flex;
-align-items:center;
-justify-content:space-between;
-margin-bottom:17px;
+
+.subtitle {
+  color: #888;
+  font-size: 13px;
+  margin-bottom: 24px;
 }
-.section-head h2{font-size:19px}
-.section-head a{font-size:11px;color:#aaa}
-.search-wrap{margin-bottom:26px}
-.search{
-width:100%;
-background:var(--surface);
-border:1px solid #333;
-border-radius:8px;
-padding:15px;
-color:white;
-font-size:14px;
-outline:none;
+
+.section-title {
+  font-size: 17px;
+  margin: 25px 0 15px;
 }
-.search:focus{border-color:#aaa}
-.category-list{
-display:flex;
-gap:9px;
-overflow-x:auto;
-padding-bottom:7px;
-scrollbar-width:none;
+
+.hero {
+  background: linear-gradient(135deg,#292929,#111);
+  border: 1px solid #333;
+  padding: 24px 18px;
+  border-radius: 15px;
+  margin-bottom: 25px;
 }
-.category-list::-webkit-scrollbar{display:none}
-.category{
-white-space:nowrap;
-border:1px solid #333;
-border-radius:30px;
-padding:10px 17px;
-font-size:12px;
-color:#ccc;
-cursor:pointer;
-background:transparent;
+
+.hero small {
+  color: #aaa;
+  letter-spacing: 2px;
 }
-.category.active,.category:hover{
-background:white;
-color:black;
-border-color:white;
+
+.hero h3 {
+  font-size: 25px;
+  margin: 12px 0;
 }
-.movie-grid{
-display:grid;
-grid-template-columns:repeat(2,minmax(0,1fr));
-gap:16px 12px;
+
+.hero p {
+  color: #bbb;
+  font-size: 13px;
+  line-height: 1.6;
 }
-.movie{min-width:0}
-.poster{
-position:relative;
-aspect-ratio:2/2.8;
-border-radius:9px;
-overflow:hidden;
-background:linear-gradient(145deg,#333,#111);
+
+.movie-grid {
+  display: grid;
+  grid-template-columns: repeat(2,1fr);
+  gap: 13px;
 }
-.poster img{
-width:100%;
-height:100%;
-object-fit:cover;
-display:block;
+
+.movie {
+  background: #151515;
+  border: 1px solid #292929;
+  border-radius: 12px;
+  overflow: hidden;
 }
-.poster-placeholder{
-height:100%;
-display:flex;
-align-items:center;
-justify-content:center;
-color:#777;
-font-size:30px;
+
+.poster {
+  height: 135px;
+  background: linear-gradient(145deg,#383838,#111);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #777;
+  font-size: 35px;
 }
-.movie-info{padding:10px 2px}
-.movie-info h3{font-size:13px;margin-bottom:6px}
-.movie-info p{font-size:11px;color:#888}
-.rating{color:#ddd}
-.community{
-background:var(--surface);
-border:1px solid var(--line);
-border-radius:12px;
-padding:22px;
+
+.movie-info {
+  padding: 11px;
 }
-.community h2{font-size:21px}
-.community p{
-color:#999;
-font-size:13px;
-line-height:1.7;
-margin:12px 0 18px;
+
+.movie-info h4 {
+  font-size: 14px;
+  margin-bottom: 6px;
 }
-.bottom-nav{
-position:fixed;
-bottom:0;
-left:0;
-right:0;
-height:68px;
-background:#101010;
-border-top:1px solid #292929;
-display:flex;
-justify-content:space-around;
-align-items:center;
-z-index:20;
+
+.movie-info p {
+  font-size: 11px;
+  color: #888;
 }
-.nav-item{
-display:flex;
-flex-direction:column;
-align-items:center;
-gap:5px;
-color:#888;
-font-size:10px;
+
+.action {
+  background: white;
+  color: black;
+  border: none;
+  padding: 11px 17px;
+  border-radius: 7px;
+  font-weight: bold;
+  margin-top: 16px;
 }
-.nav-item.active{color:white}
-.nav-icon{font-size:19px}
-footer{
-text-align:center;
-padding:30px 10px;
-color:#666;
-font-size:10px;
+
+.search {
+  width: 100%;
+  background: #171717;
+  border: 1px solid #333;
+  border-radius: 9px;
+  padding: 15px;
+  color: white;
+  margin-bottom: 20px;
+  outline: none;
 }
-@media(min-width:650px){
-.hero{padding-top:55px}
-.hero-box{padding:55px}
-.movie-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:22px}
+
+.community-card {
+  background: #151515;
+  border: 1px solid #292929;
+  border-radius: 12px;
+  padding: 17px;
+  margin-bottom: 14px;
+}
+
+.community-card h4 {
+  margin-bottom: 9px;
+}
+
+.community-card p {
+  color: #aaa;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.profile-card {
+  text-align: center;
+  padding: 30px 15px;
+  background: #151515;
+  border: 1px solid #292929;
+  border-radius: 14px;
+}
+
+.avatar {
+  width: 75px;
+  height: 75px;
+  background: #303030;
+  border-radius: 50%;
+  margin: 0 auto 15px;
+  display: grid;
+  place-items: center;
+  font-size: 30px;
+}
+
+.profile-card p {
+  color: #888;
+  font-size: 13px;
+  margin-top: 8px;
+}
+
+nav {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  background: #101010;
+  border-top: 1px solid #292929;
+  display: flex;
+  justify-content: space-around;
+  padding: 12px 5px;
+  z-index: 10;
+}
+
+.nav-btn {
+  background: none;
+  border: none;
+  color: #777;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  font-size: 11px;
+  cursor: pointer;
+}
+
+.nav-btn .symbol {
+  font-size: 20px;
+}
+
+.nav-btn.active {
+  color: white;
+}
+
+.empty {
+  color: #888;
+  font-size: 13px;
+  padding: 20px 0;
 }
 </style>
 </head>
@@ -208,144 +240,132 @@ font-size:10px;
 <body>
 
 <header>
-<div class="logo">MOVIEVERSE.</div>
-<nav class="header-links">
-<a href="#movies">Explore</a>
-<a href="#community">Community</a>
-</nav>
+  <div class="logo">MOVIE<span>VERSE</span></div>
+  <div class="header-icon">◉</div>
 </header>
 
 <main>
 
-<div class="hero">
-<div class="hero-box">
-<div class="eyebrow">YOUR ENTERTAINMENT UNIVERSE</div>
-<h1>Discover your next favourite.</h1>
-<p>Explore unforgettable movies, discover new stories and connect with people who love cinema.</p>
-<a href="#movies"><button class="primary-btn">EXPLORE MOVIES →</button></a>
-</div>
-</div>
+<section class="page active" id="home">
+  <h2>Welcome to MovieVerse</h2>
+  <p class="subtitle">Your world of movies starts here.</p>
 
-<section>
-<div class="search-wrap">
-<input class="search" id="search" type="search"
-placeholder="Search movies..."
-oninput="filterMovies()">
-</div>
+  <div class="hero">
+    <small>DISCOVER YOUR NEXT WATCH</small>
+    <h3>Movies. Stories. Community.</h3>
+    <p>Explore films, discover new favourites and connect with people who love movies.</p>
+    <button class="action" onclick="navigate('explore')">Explore movies →</button>
+  </div>
 
-<div class="section-head">
-<h2>Explore genres</h2>
-</div>
-
-<div class="category-list">
-<button class="category active" onclick="chooseGenre('All',this)">All</button>
-<button class="category" onclick="chooseGenre('Action',this)">Action</button>
-<button class="category" onclick="chooseGenre('Comedy',this)">Comedy</button>
-<button class="category" onclick="chooseGenre('Drama',this)">Drama</button>
-<button class="category" onclick="chooseGenre('Romance',this)">Romance</button>
-<button class="category" onclick="chooseGenre('Horror',this)">Horror</button>
-<button class="category" onclick="chooseGenre('Sci-Fi',this)">Sci-Fi</button>
-<button class="category" onclick="chooseGenre('Animation',this)">Animation</button>
-</div>
+  <h3 class="section-title">Popular categories</h3>
+  <div class="movie-grid">
+    <div class="movie"><div class="poster">▶</div><div class="movie-info"><h4>Action</h4><p>Explore action films</p></div></div>
+    <div class="movie"><div class="poster">✦</div><div class="movie-info"><h4>Drama</h4><p>Explore drama films</p></div></div>
+    <div class="movie"><div class="poster">♡</div><div class="movie-info"><h4>Romance</h4><p>Explore romance films</p></div></div>
+    <div class="movie"><div class="poster">✧</div><div class="movie-info"><h4>Thriller</h4><p>Explore thrillers</p></div></div>
+  </div>
 </section>
 
-<section id="movies">
-<div class="section-head">
-<h2>Discover movies</h2>
-<a href="#movies">EXPLORE ALL</a>
-</div>
+<section class="page" id="explore">
+  <h2>Explore</h2>
+  <p class="subtitle">Find something worth watching.</p>
 
-<div class="movie-grid" id="movieGrid">
+  <input class="search" id="search" placeholder="Search movies..." oninput="filterMovies()">
 
-<div class="movie" data-genre="Action">
-<div class="poster">
-<div class="poster-placeholder">▶</div>
-</div>
-<div class="movie-info">
-<h3>Action collection</h3>
-<p>Action · Discover films</p>
-</div>
-</div>
-
-<div class="movie" data-genre="Drama">
-<div class="poster">
-<div class="poster-placeholder">✦</div>
-</div>
-<div class="movie-info">
-<h3>Drama collection</h3>
-<p>Drama · Discover films</p>
-</div>
-</div>
-
-<div class="movie" data-genre="Romance">
-<div class="poster">
-<div class="poster-placeholder">♡</div>
-</div>
-<div class="movie-info">
-<h3>Romance collection</h3>
-<p>Romance · Discover films</p>
-</div>
-</div>
-
-<div class="movie" data-genre="Sci-Fi">
-<div class="poster">
-<div class="poster-placeholder">✧</div>
-</div>
-<div class="movie-info">
-<h3>Sci-Fi collection</h3>
-<p>Sci-Fi · Discover films</p>
-</div>
-</div>
-
-</div>
+  <div class="movie-grid" id="movieList">
+    <div class="movie"><div class="poster">▶</div><div class="movie-info"><h4>Movie Discovery</h4><p>Coming soon</p></div></div>
+    <div class="movie"><div class="poster">✦</div><div class="movie-info"><h4>Trending Films</h4><p>Coming soon</p></div></div>
+    <div class="movie"><div class="poster">◈</div><div class="movie-info"><h4>New Releases</h4><p>Coming soon</p></div></div>
+    <div class="movie"><div class="poster">★</div><div class="movie-info"><h4>Top Rated</h4><p>Coming soon</p></div></div>
+  </div>
 </section>
 
-<section id="community">
-<div class="community">
-<h2>More than just movies.</h2>
-<p>Discover films, share your opinions and connect with a community of movie lovers. Your next great conversation starts here.</p>
-<button class="primary-btn" onclick="alert('Community coming soon!')">DISCOVER THE COMMUNITY</button>
-</div>
+<section class="page" id="community">
+  <h2>Community</h2>
+  <p class="subtitle">Connect with movie lovers.</p>
+
+  <div class="community-card">
+    <h4>Movie discussions</h4>
+    <p>Share your thoughts about films and discover what other movie lovers are watching.</p>
+  </div>
+
+  <div class="community-card">
+    <h4>Reviews and recommendations</h4>
+    <p>Recommend your favourite movies and exchange honest reviews.</p>
+  </div>
+
+  <div class="community-card">
+    <h4>Community feed</h4>
+    <p>Community posts will appear here as we develop this feature.</p>
+  </div>
+</section>
+
+<section class="page" id="profile">
+  <h2>My Profile</h2>
+  <p class="subtitle">Your MovieVerse account.</p>
+
+  <div class="profile-card">
+    <div class="avatar">♙</div>
+    <h3>Movie Lover</h3>
+    <p>Welcome to your personal movie space.</p>
+    <button class="action" onclick="alert('Profile editing coming soon!')">Edit profile</button>
+  </div>
+
+  <h3 class="section-title">Your activity</h3>
+  <div class="community-card">
+    <p>Your reviews, favourites and activity will appear here.</p>
+  </div>
 </section>
 
 </main>
 
-<footer>
-© 2027 MOVIEVERSE. DISCOVER. WATCH. CONNECT.
-</footer>
-
-<nav class="bottom-nav">
-<a class="nav-item active" href="#">
-<span class="nav-icon">⌂</span>Home
-</a>
-<a class="nav-item" href="#movies">
-<span class="nav-icon">▣</span>Explore
-</a>
-<a class="nav-item" href="#community">
-<span class="nav-icon">◎</span>Community
-</a>
-<a class="nav-item" href="#community">
-<span class="nav-icon">○</span>Profile
-</a>
+<nav>
+  <button class="nav-btn active" onclick="navigate('home',this)">
+    <span class="symbol">⌂</span>Home
+  </button>
+  <button class="nav-btn" onclick="navigate('explore',this)">
+    <span class="symbol">⌕</span>Explore
+  </button>
+  <button class="nav-btn" onclick="navigate('community',this)">
+    <span class="symbol">♧</span>Community
+  </button>
+  <button class="nav-btn" onclick="navigate('profile',this)">
+    <span class="symbol">♙</span>Profile
+  </button>
 </nav>
 
 <script>
-let selectedGenre="All";
+function navigate(page, button) {
+  document.querySelectorAll('.page').forEach(section => {
+    section.classList.remove('active');
+  });
 
-function filterMovies(){
-const query=document.getElementById("search").value.toLowerCase();
-document.querySelectorAll(".movie").forEach(movie=>{
-const matchesText=movie.innerText.toLowerCase().includes(query);
-const matchesGenre=selectedGenre==="All"||movie.dataset.genre===selectedGenre;
-movie.style.display=matchesText&&matchesGenre?"":"none";
-});
+  document.getElementById(page).classList.add('active');
+
+  document.querySelectorAll('.nav-btn').forEach(btn => {
+    btn.classList.remove('active');
+  });
+
+  const activeButton = button ||
+    document.querySelector(
+      '.nav-btn[onclick*="' + page + '"]'
+    );
+
+  if (activeButton) {
+    activeButton.classList.add('active');
+  }
+
+  window.scrollTo(0, 0);
 }
 
-function chooseGenre(genre,button){
-selectedGenre=genre;
-document.querySelectorAll(".category").forEach(item=>item.classList.remove("active"));
-button.classList.add("active");
-filterMovies();
+function filterMovies() {
+  const query = document.getElementById('search').value.toLowerCase();
+
+  document.querySelectorAll('#movieList .movie').forEach(movie => {
+    movie.style.display = movie.innerText.toLowerCase().includes(query)
+      ? ''
+      : 'none';
+  });
 }
 </script>
 
