@@ -4,6 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080808">
 <title>MovieVerse</title>
 
 <style>
@@ -21,17 +22,22 @@ body {
 }
 
 header {
-  padding: 22px 18px;
+  height: 76px;
+  padding: 0 20px;
   display: flex;
-  justify-content: space-between;
   align-items: center;
-  border-bottom: 1px solid #222;
+  justify-content: space-between;
+  border-bottom: 1px solid #252525;
+  position: sticky;
+  top: 0;
+  background: #080808;
+  z-index: 10;
 }
 
 .logo {
-  font-size: 23px;
-  font-weight: 800;
-  letter-spacing: -1px;
+  font-size: 25px;
+  font-weight: 900;
+  letter-spacing: -1.5px;
 }
 
 .logo span {
@@ -39,12 +45,14 @@ header {
 }
 
 .header-icon {
-  color: white;
-  font-size: 21px;
+  font-size: 22px;
 }
 
 main {
-  padding: 22px 18px;
+  padding: 24px 18px;
+  max-width: 650px;
+  margin: auto;
+  min-height: 75vh;
 }
 
 .page {
@@ -56,26 +64,27 @@ main {
 }
 
 h2 {
-  font-size: 23px;
+  font-size: 24px;
   margin-bottom: 8px;
 }
 
 .subtitle {
   color: #888;
   font-size: 13px;
-  margin-bottom: 24px;
+  margin-bottom: 25px;
+  line-height: 1.6;
 }
 
 .section-title {
-  font-size: 17px;
-  margin: 25px 0 15px;
+  font-size: 18px;
+  margin: 27px 0 15px;
 }
 
 .hero {
-  background: linear-gradient(135deg,#292929,#111);
+  background: linear-gradient(135deg,#292929,#101010);
   border: 1px solid #333;
-  padding: 24px 18px;
   border-radius: 15px;
+  padding: 25px 20px;
   margin-bottom: 25px;
 }
 
@@ -85,20 +94,55 @@ h2 {
 }
 
 .hero h3 {
-  font-size: 25px;
-  margin: 12px 0;
+  font-size: 26px;
+  margin: 15px 0 10px;
 }
 
 .hero p {
-  color: #bbb;
   font-size: 13px;
-  line-height: 1.6;
+  color: #bbb;
+  line-height: 1.7;
+}
+
+.action {
+  background: white;
+  color: black;
+  border: none;
+  border-radius: 7px;
+  padding: 12px 18px;
+  font-weight: bold;
+  margin-top: 17px;
+  cursor: pointer;
+}
+
+.genre-list {
+  display: flex;
+  gap: 9px;
+  overflow-x: auto;
+  padding-bottom: 13px;
+  margin-bottom: 15px;
+  scrollbar-width: none;
+}
+
+.genre {
+  flex-shrink: 0;
+  background: #171717;
+  border: 1px solid #333;
+  color: #aaa;
+  padding: 10px 16px;
+  border-radius: 20px;
+  cursor: pointer;
+}
+
+.genre.active {
+  background: white;
+  color: black;
 }
 
 .movie-grid {
   display: grid;
-  grid-template-columns: repeat(2,1fr);
-  gap: 13px;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  gap: 14px;
 }
 
 .movie {
@@ -109,37 +153,72 @@ h2 {
 }
 
 .poster {
-  height: 135px;
-  background: linear-gradient(145deg,#383838,#111);
+  height: 155px;
   display: flex;
-  align-items: center;
   justify-content: center;
-  color: #777;
-  font-size: 35px;
+  align-items: center;
+  text-align: center;
+  padding: 12px;
+  font-size: 20px;
+  font-weight: 900;
+  letter-spacing: 2px;
+}
+
+.poster-one {
+  background: linear-gradient(145deg,#a45b30,#171717);
+}
+
+.poster-two {
+  background: linear-gradient(145deg,#756044,#111);
+}
+
+.poster-three {
+  background: linear-gradient(145deg,#aaa,#333);
+  color: #111;
+}
+
+.poster-four {
+  background: linear-gradient(145deg,#713b3b,#111);
+}
+
+.poster-five {
+  background: linear-gradient(145deg,#34536a,#080808);
+}
+
+.poster-six {
+  background: linear-gradient(145deg,#9b7848,#171717);
 }
 
 .movie-info {
-  padding: 11px;
+  padding: 12px;
 }
 
 .movie-info h4 {
-  font-size: 14px;
-  margin-bottom: 6px;
+  font-size: 13px;
+  margin-bottom: 7px;
 }
 
 .movie-info p {
   font-size: 11px;
   color: #888;
+  margin-bottom: 8px;
 }
 
-.action {
+.rating {
+  font-size: 12px;
+  color: #ddd;
+}
+
+.details-btn {
+  width: 100%;
+  padding: 9px;
+  margin-top: 12px;
   background: white;
   color: black;
   border: none;
-  padding: 11px 17px;
-  border-radius: 7px;
+  border-radius: 6px;
   font-weight: bold;
-  margin-top: 16px;
+  cursor: pointer;
 }
 
 .search {
@@ -157,8 +236,8 @@ h2 {
   background: #151515;
   border: 1px solid #292929;
   border-radius: 12px;
-  padding: 17px;
-  margin-bottom: 14px;
+  padding: 18px;
+  margin-bottom: 15px;
 }
 
 .community-card h4 {
@@ -168,25 +247,25 @@ h2 {
 .community-card p {
   color: #aaa;
   font-size: 13px;
-  line-height: 1.6;
+  line-height: 1.7;
 }
 
 .profile-card {
-  text-align: center;
-  padding: 30px 15px;
   background: #151515;
   border: 1px solid #292929;
   border-radius: 14px;
+  padding: 30px 15px;
+  text-align: center;
 }
 
 .avatar {
-  width: 75px;
   height: 75px;
-  background: #303030;
+  width: 75px;
   border-radius: 50%;
-  margin: 0 auto 15px;
+  background: #333;
   display: grid;
   place-items: center;
+  margin: 0 auto 15px;
   font-size: 30px;
 }
 
@@ -194,6 +273,12 @@ h2 {
   color: #888;
   font-size: 13px;
   margin-top: 8px;
+}
+
+.empty {
+  color: #888;
+  padding: 20px 0;
+  font-size: 13px;
 }
 
 nav {
@@ -206,7 +291,7 @@ nav {
   display: flex;
   justify-content: space-around;
   padding: 12px 5px;
-  z-index: 10;
+  z-index: 20;
 }
 
 .nav-btn {
@@ -216,135 +301,26 @@ nav {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 5px;
+  gap: 6px;
   font-size: 11px;
   cursor: pointer;
+  min-width: 65px;
 }
 
 .nav-btn .symbol {
-  font-size: 20px;
+  font-size: 22px;
 }
 
 .nav-btn.active {
   color: white;
 }
 
-.empty {
-  color: #888;
-  font-size: 13px;
-  padding: 20px 0;
-}
-  
-.genre-list {
-  display: flex;
-  gap: 9px;
-  overflow-x: auto;
-  padding-bottom: 12px;
-  margin-bottom: 15px;
-}
-
-.genre {
-  background: #171717;
-  border: 1px solid #333;
-  color: #aaa;
-  padding: 9px 15px;
-  border-radius: 20px;
-  white-space: nowrap;
-}
-
-.genre.active {
-  background: white;
-  color: black;
-}
-
-.explore-grid {
-  display: grid;
-  grid-template-columns: repeat(2,minmax(0,1fr));
-  gap: 15px;
-}
-
-.explore-movie {
-  background: #151515;
-  border: 1px solid #292929;
-  border-radius: 12px;
-  overflow: hidden;
-}
-
-.explore-poster {
-  height: 175px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 12px;
-  text-align: center;
-  font-size: 19px;
-  font-weight: 900;
-  letter-spacing: 2px;
-}
-
-.poster-one {
-  background: linear-gradient(145deg,#a45b30,#171717 75%);
-}
-
-.poster-two {
-  background: linear-gradient(145deg,#756044,#111);
-}
-
-.poster-three {
-  background: linear-gradient(145deg,#a8a8a8,#333);
-  color: #111;
-}
-
-.poster-four {
-  background: linear-gradient(145deg,#713b3b,#111);
-}
-
-.poster-five {
-  background: linear-gradient(145deg,#34536a,#080808);
-}
-
-.poster-six {
-  background: linear-gradient(145deg,#9b7848,#171717);
-}
-
-.explore-info {
-  padding: 12px;
-}
-
-.explore-info h4 {
-  font-size: 13px;
-  margin-bottom: 7px;
-}
-
-.explore-info p {
-  color: #888;
-  font-size: 11px;
-  margin-bottom: 8px;
-}
-
-.explore-info span {
-  color: #ddd;
-  font-size: 12px;
-}
-
-.explore-info button {
-  display: block;
-  width: 100%;
-  margin-top: 12px;
-  padding: 9px;
-  background: #fff;
-  color: #000;
-  border: none;
-  border-radius: 6px;
-  font-weight: bold;
-}
-
 .movie-modal {
   position: fixed;
   inset: 0;
-  background: rgba(0,0,0,.85);
-  z-index: 30;
-  display: flex;
+  background: rgba(0,0,0,.88);
+  z-index: 50;
+  display: none;
   align-items: center;
   justify-content: center;
   padding: 20px;
@@ -361,9 +337,9 @@ nav {
 
 .movie-modal-content p {
   color: #aaa;
-  margin-top: 14px;
   font-size: 14px;
-  line-height: 1.6;
+  line-height: 1.7;
+  margin-top: 13px;
 }
 
 .close-modal {
@@ -372,11 +348,11 @@ nav {
   background: none;
   color: white;
   border: none;
-  font-size: 20px;
-  margin-bottom: 15px;
+  font-size: 22px;
+  cursor: pointer;
 }
+
 </style>
-  
 </head>
 
 <body>
@@ -387,6 +363,65 @@ nav {
 </header>
 
 <main>
+
+<!-- HOME -->
+
+<section class="page active" id="home">
+
+  <h2>Welcome to MovieVerse</h2>
+  <p class="subtitle">Your world of movies starts here.</p>
+
+  <div class="hero">
+    <small>YOUR MOVIE EXPERIENCE</small>
+    <h3>Movies. Stories. Community.</h3>
+    <p>
+      Discover films, explore new favourites
+      and connect with people who love movies.
+    </p>
+    <button class="action" onclick="navigate('explore')">
+      Explore Movies →
+    </button>
+  </div>
+
+  <h3 class="section-title">Discover categories</h3>
+
+  <div class="movie-grid">
+    <div class="movie">
+      <div class="poster poster-one">ACTION</div>
+      <div class="movie-info">
+        <h4>Action</h4>
+        <p>High-energy movies</p>
+      </div>
+    </div>
+
+    <div class="movie">
+      <div class="poster poster-two">DRAMA</div>
+      <div class="movie-info">
+        <h4>Drama</h4>
+        <p>Powerful stories</p>
+      </div>
+    </div>
+
+    <div class="movie">
+      <div class="poster poster-three">COMEDY</div>
+      <div class="movie-info">
+        <h4>Comedy</h4>
+        <p>Movies to enjoy</p>
+      </div>
+    </div>
+
+    <div class="movie">
+      <div class="poster poster-four">THRILLER</div>
+      <div class="movie-info">
+        <h4>Thriller</h4>
+        <p>Suspense and mystery</p>
+      </div>
+    </div>
+  </div>
+
+</section>
+
+<!-- EXPLORE -->
 
 <section class="page" id="explore">
 
@@ -411,77 +446,65 @@ nav {
 
   <h3 class="section-title">Popular Movies</h3>
 
-  <div class="explore-grid" id="movieList">
+  <div class="movie-grid" id="movieList">
 
-    <div class="explore-movie" data-genre="Action">
-      <div class="explore-poster poster-one">
-        <span>FURY</span>
-      </div>
-      <div class="explore-info">
+    <div class="movie explore-movie" data-genre="Action">
+      <div class="poster poster-one">FURY</div>
+      <div class="movie-info">
         <h4>Mad Max: Fury Road</h4>
         <p>2015 · Action</p>
-        <span>★ 8.1</span>
-        <button onclick="showMovie('Mad Max: Fury Road','2015','Action','A high-energy post-apocalyptic action film.')">Details</button>
+        <span class="rating">★ 8.1</span>
+        <button class="details-btn" onclick="showMovie('Mad Max: Fury Road','2015','Action','A high-energy post-apocalyptic action film.')">Details</button>
       </div>
     </div>
 
-    <div class="explore-movie" data-genre="Drama">
-      <div class="explore-poster poster-two">
-        <span>THE<br>GODFATHER</span>
-      </div>
-      <div class="explore-info">
+    <div class="movie explore-movie" data-genre="Drama">
+      <div class="poster poster-two">THE<br>GODFATHER</div>
+      <div class="movie-info">
         <h4>The Godfather</h4>
         <p>1972 · Drama</p>
-        <span>★ 9.2</span>
-        <button onclick="showMovie('The Godfather','1972','Drama','A classic crime and family drama.')">Details</button>
+        <span class="rating">★ 9.2</span>
+        <button class="details-btn" onclick="showMovie('The Godfather','1972','Drama','A classic crime and family drama.')">Details</button>
       </div>
     </div>
 
-    <div class="explore-movie" data-genre="Comedy">
-      <div class="explore-poster poster-three">
-        <span>HOME<br>ALONE</span>
-      </div>
-      <div class="explore-info">
+    <div class="movie explore-movie" data-genre="Comedy">
+      <div class="poster poster-three">HOME<br>ALONE</div>
+      <div class="movie-info">
         <h4>Home Alone</h4>
         <p>1990 · Comedy</p>
-        <span>★ 7.7</span>
-        <button onclick="showMovie('Home Alone','1990','Comedy','A young boy defends his home during Christmas.')">Details</button>
+        <span class="rating">★ 7.7</span>
+        <button class="details-btn" onclick="showMovie('Home Alone','1990','Comedy','A young boy defends his home during Christmas.')">Details</button>
       </div>
     </div>
 
-    <div class="explore-movie" data-genre="Thriller">
-      <div class="explore-poster poster-four">
-        <span>JOKER</span>
-      </div>
-      <div class="explore-info">
+    <div class="movie explore-movie" data-genre="Thriller">
+      <div class="poster poster-four">JOKER</div>
+      <div class="movie-info">
         <h4>Joker</h4>
         <p>2019 · Thriller</p>
-        <span>★ 8.3</span>
-        <button onclick="showMovie('Joker','2019','Thriller','A psychological character study set in Gotham.')">Details</button>
+        <span class="rating">★ 8.3</span>
+        <button class="details-btn" onclick="showMovie('Joker','2019','Thriller','A psychological character study set in Gotham.')">Details</button>
       </div>
     </div>
 
-    <div class="explore-movie" data-genre="Sci-Fi">
-      <div class="explore-poster poster-five">
-        <span>INTERSTELLAR</span>
-      </div>
-      <div class="explore-info">
+    <div class="movie explore-movie" data-genre="Sci-Fi">
+      <div class="poster poster-five">INTERSTELLAR</div>
+      <div class="movie-info">
         <h4>Interstellar</h4>
         <p>2014 · Sci-Fi</p>
-        <span>★ 8.7</span>
-        <button onclick="showMovie('Interstellar','2014','Sci-Fi','An exploration of space, time and humanity.')">Details</button>
+        <span class="rating">★ 8.7</span>
+        <button class="details-btn" onclick="showMovie('Interstellar','2014','Sci-Fi','An exploration of space, time and humanity.')">Details</button>
       </div>
     </div>
 
-    <div class="explore-movie" data-genre="Action">
-      <div class="explore-poster poster-six">
-        <span>GLADIATOR</span>
-      </div>
-      <div class="explore-info">
+    <div class="movie explore-movie" data-genre="Action">
+      <div class="poster poster-six">GLADIATOR</div>
+      <div class="movie-info">
         <h4>Gladiator</h4>
         <p>2000 · Action</p>
-        <span>★ 8.5</span>
-        <button onclick="showMovie('Gladiator','2000','Action','A Roman general seeks justice and revenge.')">Details</button>
+        <span class="rating">★ 8.5</span>
+        <button class="details-btn" onclick="showMovie('Gladiator','2000','Action','A Roman general seeks justice and revenge.')">Details</button>
       </div>
     </div>
 
@@ -491,110 +514,167 @@ nav {
     No movies found. Try another search.
   </p>
 
-  <div id="movieDetails" class="movie-modal" style="display:none">
-    <div class="movie-modal-content">
-      <button class="close-modal" onclick="closeMovie()">✕</button>
-      <h2 id="detailTitle"></h2>
-      <p id="detailYear"></p>
-      <p id="detailGenre"></p>
-      <p id="detailDescription"></p>
-    </div>
-  </div>
-
 </section>
 
-<section class="page" id="explore">
-  <h2>Explore</h2>
-  <p class="subtitle">Find something worth watching.</p>
-
-  <input class="search" id="search" placeholder="Search movies..." oninput="filterMovies()">
-
-  <div class="movie-grid" id="movieList">
-    <div class="movie"><div class="poster">▶</div><div class="movie-info"><h4>Movie Discovery</h4><p>Coming soon</p></div></div>
-    <div class="movie"><div class="poster">✦</div><div class="movie-info"><h4>Trending Films</h4><p>Coming soon</p></div></div>
-    <div class="movie"><div class="poster">◈</div><div class="movie-info"><h4>New Releases</h4><p>Coming soon</p></div></div>
-    <div class="movie"><div class="poster">★</div><div class="movie-info"><h4>Top Rated</h4><p>Coming soon</p></div></div>
-  </div>
-</section>
+<!-- COMMUNITY -->
 
 <section class="page" id="community">
+
   <h2>Community</h2>
   <p class="subtitle">Connect with movie lovers.</p>
 
   <div class="community-card">
-    <h4>Movie discussions</h4>
-    <p>Share your thoughts about films and discover what other movie lovers are watching.</p>
+    <h4>Movie Discussions</h4>
+    <p>
+      Share your thoughts about films and
+      discover what other movie lovers are watching.
+    </p>
   </div>
 
   <div class="community-card">
-    <h4>Reviews and recommendations</h4>
-    <p>Recommend your favourite movies and exchange honest reviews.</p>
+    <h4>Reviews and Recommendations</h4>
+    <p>
+      Recommend your favourite movies and
+      exchange honest reviews.
+    </p>
   </div>
 
   <div class="community-card">
-    <h4>Community feed</h4>
-    <p>Community posts will appear here as we develop this feature.</p>
+    <h4>Community Feed</h4>
+    <p>
+      This is where community posts will appear
+      as we develop the social features.
+    </p>
   </div>
+
 </section>
 
+<!-- PROFILE -->
+
 <section class="page" id="profile">
+
   <h2>My Profile</h2>
-  <p class="subtitle">Your MovieVerse account.</p>
+  <p class="subtitle">Your personal movie space.</p>
 
   <div class="profile-card">
     <div class="avatar">♙</div>
     <h3>Movie Lover</h3>
-    <p>Welcome to your personal movie space.</p>
-    <button class="action" onclick="alert('Profile editing coming soon!')">Edit profile</button>
+    <p>Welcome to MovieVerse.</p>
+    <button class="action" onclick="alert('Profile editing coming soon!')">
+      Edit Profile
+    </button>
   </div>
 
-  <h3 class="section-title">Your activity</h3>
+  <h3 class="section-title">Your Activity</h3>
+
   <div class="community-card">
     <p>Your reviews, favourites and activity will appear here.</p>
   </div>
+
 </section>
 
 </main>
 
+<!-- MOVIE DETAILS POPUP -->
+
+<div class="movie-modal" id="movieDetails">
+  <div class="movie-modal-content">
+    <button class="close-modal" onclick="closeMovie()">✕</button>
+    <h2 id="detailTitle"></h2>
+    <p id="detailYear"></p>
+    <p id="detailGenre"></p>
+    <p id="detailDescription"></p>
+  </div>
+</div>
+
+<!-- BOTTOM NAVIGATION -->
+
 <nav>
+
   <button class="nav-btn active" onclick="navigate('home',this)">
-    <span class="symbol">⌂</span>Home
+    <span class="symbol">⌂</span>
+    Home
   </button>
+
   <button class="nav-btn" onclick="navigate('explore',this)">
-    <span class="symbol">⌕</span>Explore
+    <span class="symbol">⌕</span>
+    Explore
   </button>
+
   <button class="nav-btn" onclick="navigate('community',this)">
-    <span class="symbol">♧</span>Community
+    <span class="symbol">♧</span>
+    Community
   </button>
+
   <button class="nav-btn" onclick="navigate('profile',this)">
-    <span class="symbol">♙</span>Profile
+    <span class="symbol">♙</span>
+    Profile
   </button>
+
 </nav>
 
 <script>
 
+// NAVIGATION
+
+function navigate(page, button) {
+
+  document.querySelectorAll('.page').forEach(section => {
+    section.classList.remove('active');
+  });
+
+  const target = document.getElementById(page);
+
+  if (!target) return;
+
+  target.classList.add('active');
+
+  document.querySelectorAll('.nav-btn').forEach(btn => {
+    btn.classList.remove('active');
+  });
+
+  const activeButton = button ||
+    document.querySelector('.nav-btn[onclick*="' + page + '"]');
+
+  if (activeButton) {
+    activeButton.classList.add('active');
+  }
+
+  window.scrollTo(0,0);
+}
+
+// MOVIE SEARCH AND FILTER
+
 let selectedGenre = "All";
 
 function filterMovies() {
+
   const query = document.getElementById("search").value.toLowerCase();
 
   let visible = 0;
 
   document.querySelectorAll(".explore-movie").forEach(movie => {
+
     const matchesName = movie.innerText.toLowerCase().includes(query);
+
     const matchesGenre = selectedGenre === "All" ||
       movie.dataset.genre === selectedGenre;
 
     movie.style.display = matchesName && matchesGenre ? "" : "none";
 
-    if (matchesName && matchesGenre) visible++;
+    if (matchesName && matchesGenre) {
+      visible++;
+    }
+
   });
 
   document.getElementById("noMovies").style.display =
     visible === 0 ? "block" : "none";
+
 }
 
 function filterGenre(genre, button) {
+
   selectedGenre = genre;
 
   document.querySelectorAll(".genre").forEach(btn => {
@@ -602,20 +682,28 @@ function filterGenre(genre, button) {
   });
 
   button.classList.add("active");
+
   filterMovies();
+
 }
 
+// MOVIE DETAILS
+
 function showMovie(title, year, genre, description) {
+
   document.getElementById("detailTitle").textContent = title;
   document.getElementById("detailYear").textContent = year;
   document.getElementById("detailGenre").textContent = genre;
   document.getElementById("detailDescription").textContent = description;
 
   document.getElementById("movieDetails").style.display = "flex";
+
 }
 
 function closeMovie() {
+
   document.getElementById("movieDetails").style.display = "none";
+
 }
 
 </script>
